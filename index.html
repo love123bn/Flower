@@ -1514,9 +1514,9 @@
         stars.rotation.y += dt * 0.04;
 
         if (showButterfly) {
-          const bt = butterflyTime * 0.72;
+          const bt = -butterflyTime * 0.72;
           const bPos = getButterflyOrbitPos(bt);
-          const nextPos = getButterflyOrbitPos(bt + 0.05);
+          const nextPos = getButterflyOrbitPos(bt - 0.05);
 
           butterflyGroup.position.copy(bPos);
           butterflyGroup.lookAt(nextPos);
@@ -1536,7 +1536,7 @@
           sharedLoveMat.uniforms.uTime.value = butterflyTime;
           for (let i = 0; i < loveChain.length; i++) {
             const item = loveChain[i];
-            const target = getButterflyOrbitPos(bt - item.lag);
+            const target = getButterflyOrbitPos(bt + item.lag);
             target.y += Math.sin(butterflyTime * 2.4 - i * 0.45) * 0.06;
             item.mesh.position.copy(target);
             item.mesh.quaternion.copy(camera.quaternion);
